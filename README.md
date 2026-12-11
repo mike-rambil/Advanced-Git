@@ -23,6 +23,7 @@
 - [Useful Rare Git Commands You Never Heard Of](./contents/useful-rare-git-commands-you-never-heard-of.md): A collection of lesser-known but powerful Git commands.
   - [git replace <old-commit> <new-commit>](./contents/git-replace-old-commit-new-commit.md): Temporarily substitute one commit for another.
 - [How to Use git push --force-with-lease Safely](./contents/how-to-use-git-push-force-with-lease-safely.md): Safely force-push to a branch without overwriting others' work.
+- [Commit Only One File, Safely](./contents/commit-only-one-file-safely.md): Commit exactly one path with `git commit --only`, even when other files are already staged.
 - [Commit Ranges & Push-Safety Checks](./contents/commit-ranges-push-safety-checks.md): Know exactly what you're about to push (or pull) using `git status -sb` and the `..` / `...` range operators.
   - [git status -sb: Ahead/Behind at a Glance](./contents/git-status-sb-ahead-behind-at-a-glance.md): One line that tells you whether a push will succeed and how many commits it carries.
   - [git log A..B: What B Has That A Doesn't](./contents/git-log-a-b-what-b-has-that-a-doesn-t.md): Two-dot log lists commits reachable from B but not from A.
