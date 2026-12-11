@@ -484,6 +484,78 @@
     "last_updated": "2024-06-10"
   },
   {
+    "Name": "Commit Only One File, Safely",
+    "category": "Collaboration",
+    "short_description": "Commit exactly one path with `git commit --only`, even when other files are already staged.",
+    "long_description": "The beginner way is `git add <file>` then `git commit`. That commits **everything** in the staging area (the index), not just the file you added. If another tool, script, AI agent or teammate shares your working copy and has staged their own files, a plain `git commit` sweeps their changes into your commit.\n\n`git commit --only -- <path>` commits just the path you name and leaves everything else in the index exactly as it was. Remember that a commit is local: nothing leaves your machine until you run `git push` as a separate step.",
+    "command": "git commit --no-verify --only -m \"chore(api): update generated spec\" -- path/to/file",
+    "flags": {
+      "-m \"<message>\"": "The commit message. Put it **before** `--`, otherwise it is read as a file path.",
+      "--only": "Commit only the paths listed after `--`, ignoring anything else that is staged. Other staged files stay staged for whoever staged them.",
+      "--": "Separates options from paths. Everything after it is treated as a file path, even names that start with `-`.",
+      "--no-verify": "Skips the `pre-commit` and `commit-msg` hooks. Optional: leave it out unless you have a reason (see Warnings)."
+    },
+    "examples": [
+      {
+        "code": "git status\ngit diff --cached --name-only",
+        "description": "Check first: see what is staged right now, including files you did not stage yourself."
+      },
+      {
+        "code": "git commit --only -m \"docs: fix typo in setup guide\" -- docs/setup.md",
+        "description": "Commit one file and run hooks as normal (the usual choice)."
+      },
+      {
+        "code": "git commit --no-verify --only -m \"chore(api): update generated spec\" -- path/to/file",
+        "description": "Commit one generated file and skip hooks, after running the checks yourself."
+      },
+      {
+        "code": "git add path/to/file\ngit commit -m \"chore: update file\"",
+        "description": "The beginner way, for comparison: commits EVERYTHING staged, not just this file."
+      }
+    ],
+    "steps": [
+      "See what is staged: `git status` or `git diff --cached --name-only`",
+      "Commit just your path: `git commit --only -m \"<message>\" -- <path>`",
+      "Confirm the commit holds only that file: `git show --stat HEAD`",
+      "Push when ready (commit is local only): `git push`"
+    ],
+    "warnings": [
+      "Order matters: `-m \"<message>\"` must come before `--`. Anything after `--` is treated as a path, so `-m` and your message are read as file names and the commit fails with `pathspec '-m' did not match any file(s)`.",
+      "`--no-verify` is fine when you have already run the same checks yourself (lint, tests, message format), or the hook does not apply (for example, a generated file the linter cannot parse). It is NOT fine for skipping a failing check you have not fixed, or on a team that relies on hooks for secret scanning or formatting.",
+      "`--only` commits the file's current working-tree content, not just the part you staged with `git add -p`."
+    ],
+    "protips": [
+      "When several people or tools share one working copy or index, make `--only -- <path>` your default. Your commit can't absorb anyone else's staged work.",
+      "Pass several paths after `--` to commit a small, exact set: `git commit --only -m \"msg\" -- a.txt b.txt`."
+    ],
+    "links": [
+      {
+        "label": "Official Docs: git commit",
+        "url": "https://git-scm.com/docs/git-commit"
+      },
+      {
+        "label": "Official Docs: githooks",
+        "url": "https://git-scm.com/docs/githooks"
+      }
+    ],
+    "related_commands": [
+      "`git status`",
+      "`git diff --cached`",
+      "`git restore --staged <path>`",
+      "`git push`"
+    ],
+    "tags": [
+      "commit",
+      "staging",
+      "index",
+      "hooks",
+      "collaboration",
+      "safe"
+    ],
+    "author": "mike-rambil",
+    "last_updated": "2026-12-11"
+  },
+  {
     "Name": "Commit Ranges & Push-Safety Checks",
     "category": "Collaboration",
     "short_description": "Know exactly what you're about to push (or pull) using `git status -sb` and the `..` / `...` range operators.",
